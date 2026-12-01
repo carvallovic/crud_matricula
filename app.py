@@ -1,6 +1,7 @@
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for
 from pymongo import MongoClient
+from bson.objectid import ObjectId
 
 app = Flask(__name__)
 
@@ -26,14 +27,7 @@ def home():
 @app.route('/add', methods=['GET', 'POST'])
 def add_registration():
     if request.method == 'POST':
-        ultima_matricula = collection.find_one(
-            {'id_matricula': {'$exists': True}},
-            sort=[('id_matricula', -1)]
-        )
-        id_matricula = ultima_matricula['id_matricula'] + 1 if ultima_matricula else 1
-
         collection.insert_one({
-            'id_matricula': id_matricula,
             'nombre_estudiante': request.form['nombre_estudiante'],
             'periodo': int(request.form['periodo']),
             'fecha_matricula': datetime.strptime(request.form['fecha_matricula'], '%Y-%m-%d'),
@@ -46,10 +40,10 @@ def add_registration():
 
 @app.route('/update/<id>', methods=['GET', 'POST'])
 def update_registration(id):
-    id_matricula = int(id)
-    matricula = collection.find_one({'id_matricula': id_matricula})
+    matricula_id = ObjectId(id)
+    matricula = collection.find_one({'_id': matricula_id})
     if request.method == 'POST':
-        collection.update_one({'id_matricula': id_matricula}, {'$set': {
+        collection.update_one({'_id': matricula_id}, {'$set': {
             'nombre_estudiante': request.form['nombre_estudiante'],
             'periodo': int(request.form['periodo']),
             'fecha_matricula': datetime.strptime(request.form['fecha_matricula'], '%Y-%m-%d'),
@@ -62,7 +56,7 @@ def update_registration(id):
 
 @app.route('/delete/<id>')
 def delete_registration(id):
-    collection.delete_one({'id_matricula': int(id)})
+    collection.delete_one({'_id': ObjectId(id)})
     return redirect(url_for('home'))
 
 if __name__ == '__main__':

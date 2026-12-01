@@ -17,8 +17,8 @@
                 <p class="card-text"><strong>Observación:</strong> {{ matricula.get('observacion') if matricula.get('observacion') else 'Sin observación' }}</p>
             </div>
             <div class="card-footer bg-transparent text-center">
-                <a href="{{ url_for('update_registration', id=matricula['id_matricula']) }}" class="btn btn-outline-primary btn-sm hover-glow">✏️ Editar</a>
-                <a href="{{ url_for('delete_registration', id=matricula['id_matricula']) }}" class="btn btn-outline-danger btn-sm hover-glow">🗑️ Borrar</a>
+                <a href="{{ url_for('update_registration', id=matricula['_id']) }}" class="btn btn-outline-primary btn-sm hover-glow">✏️ Editar</a>
+                <a href="{{ url_for('delete_registration', id=matricula['_id']) }}" class="btn btn-outline-danger btn-sm hover-glow">🗑️ Borrar</a>
             </div>
         </div>
     </div>
