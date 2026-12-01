@@ -4,17 +4,38 @@
 <div class="card p-4 shadow-sm">
     <h3 class="mb-3 text-center text-primary">Editar Matricula</h3>
     <form method="POST">
+        {% set periodo_actual = matricula.get('periodo', matricula.get('id_periodo', ''))|string %}
         <div class="mb-3">
-            <label class="form-label">Alumno</label>
-            <input type="text" class="form-control" name="alumno" value="{{ matricula['alumno'] }}" required>
+            <label class="form-label">Nombre del estudiante</label>
+            <input type="text" class="form-control" name="nombre_estudiante" value="{{ matricula.get('nombre_estudiante', '') }}" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Apoderado</label>
-            <input type="text" class="form-control" name="apoderado" value="{{ matricula['apoderado'] }}" required>
+            <label class="form-label">Período</label>
+            <select class="form-control" name="periodo" required>
+                {% for anio in range(2027, 2025, -1) %}
+                <option value="{{ anio }}" {% if periodo_actual == anio|string %}selected{% endif %}>{{ anio }}</option>
+                {% endfor %}
+            </select>
         </div>
         <div class="mb-3">
-            <label class="form-label">Año</label>
-            <input type="number" class="form-control" name="anio" value="{{ matricula['anio'] }}" required>
+            <label class="form-label">Fecha Matrícula</label>
+            <input type="date" class="form-control" name="fecha_matricula" value="{{ matricula.get('fecha_matricula').strftime('%Y-%m-%d') if matricula.get('fecha_matricula') else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-control" name="estado" required>
+                <option value="Activa" {% if matricula.get('estado') == 'Activa' %}selected{% endif %}>Activa</option>
+                <option value="Inactiva" {% if matricula.get('estado') == 'Inactiva' %}selected{% endif %}>Inactiva</option>
+                <option value="Congelada" {% if matricula.get('estado') == 'Congelada' %}selected{% endif %}>Congelada</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Monto Arancel</label>
+            <input type="text" class="form-control" name="monto_arancel" value="{{ matricula.get('monto_arancel')|pesos if matricula.get('monto_arancel') is not none else '' }}" placeholder="$60.000">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Observación</label>
+            <textarea class="form-control" name="observacion" maxlength="200">{{ matricula['observacion'] if matricula['observacion'] else '' }}</textarea>
         </div>
         <div class="text-center">
             <button type="submit" class="btn btn-success hover-glow">✅ Actualizar</button>

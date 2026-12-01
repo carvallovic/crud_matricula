@@ -5,16 +5,38 @@
     <h3 class="mb-3 text-center text-primary">Inscribir Nueva Matrícula</h3>
     <form method="POST">
         <div class="mb-3">
-            <label class="form-label">Alumno</label>
-            <input type="text" class="form-control" name="alumno" required>
+            <label class="form-label">Nombre del estudiante</label>
+            <input type="text" class="form-control" name="nombre_estudiante" required>
         </div>
         <div class="mb-3">
-            <label class="form-label">Apoderado</label>
-            <input type="text" class="form-control" name="apoderado" required>
+            <label class="form-label">Período</label>
+            <select class="form-control" name="periodo" required>
+                <option value="">Selecciona un año</option>
+                {% for anio in range(2027, 2025, -1) %}
+                <option value="{{ anio }}">{{ anio }}</option>
+                {% endfor %}
+            </select>
         </div>
         <div class="mb-3">
-            <label class="form-label">Año Matrícula</label>
-            <input type="number" class="form-control" name="anio" required>
+            <label class="form-label">Fecha Matrícula</label>
+            <input type="date" class="form-control" name="fecha_matricula" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-control" name="estado" required>
+                <option value="">Selecciona un estado</option>
+                <option value="Activa">Activa</option>
+                <option value="Inactiva">Inactiva</option>
+                <option value="Congelada">Congelada</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Monto Arancel</label>
+            <input type="text" class="form-control" name="monto_arancel" placeholder="$60.000">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Observación</label>
+            <textarea class="form-control" name="observacion" maxlength="200"></textarea>
         </div>
         <div class="text-center">
             <button type="submit" class="btn btn-primary hover-glow">💾 Guardar</button>

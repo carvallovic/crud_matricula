@@ -9,13 +9,16 @@
     <div class="col-md-4 mb-4">
         <div class="card shadow-sm registration-card h-100">
             <div class="card-body">
-                <h5 class="card-title text-primary">{{ matricula['alumno'] }}</h5>
-                <p class="card-text mb-2">👤 <strong>Apoderado:</strong> {{ matricula['apoderado'] }}</p>
-                <p class="card-text">📅 <strong>Año:</strong> {{ matricula['anio'] }}</p>
+                <p class="card-text mb-2"><strong>Estudiante:</strong> {{ matricula.get('nombre_estudiante', 'Sin nombre') }}</p>
+                <p class="card-text mb-2"><strong>Período:</strong> {{ matricula.get('periodo', matricula.get('id_periodo', 'Sin período')) }}</p>
+                <p class="card-text mb-2">📅 <strong>Fecha Matrícula:</strong> {{ matricula.get('fecha_matricula').strftime('%Y-%m-%d') if matricula.get('fecha_matricula') else 'Sin fecha' }}</p>
+                <p class="card-text mb-2"><strong>Estado:</strong> {{ matricula.get('estado', 'Sin estado') }}</p>
+                <p class="card-text mb-2"><strong>Monto Arancel:</strong> {{ matricula.get('monto_arancel')|pesos if matricula.get('monto_arancel') is not none else 'No especificado' }}</p>
+                <p class="card-text"><strong>Observación:</strong> {{ matricula.get('observacion') if matricula.get('observacion') else 'Sin observación' }}</p>
             </div>
             <div class="card-footer bg-transparent text-center">
-                <a href="{{ url_for('update_registration', id=matricula['_id']) }}" class="btn btn-outline-primary btn-sm hover-glow">✏️ Editar</a>
-                <a href="{{ url_for('delete_registration', id=matricula['_id']) }}" class="btn btn-outline-danger btn-sm hover-glow">🗑️ Borrar</a>
+                <a href="{{ url_for('update_registration', id=matricula['id_matricula']) }}" class="btn btn-outline-primary btn-sm hover-glow">✏️ Editar</a>
+                <a href="{{ url_for('delete_registration', id=matricula['id_matricula']) }}" class="btn btn-outline-danger btn-sm hover-glow">🗑️ Borrar</a>
             </div>
         </div>
     </div>
