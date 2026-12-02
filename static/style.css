@@ -1,34 +1,498 @@
+:root {
+    --school-navy: #123253;
+    --school-blue: #1d4d70;
+    --school-gold: #e6b64c;
+    --school-ink: #203247;
+    --school-muted: #687889;
+    --school-background: #f4f6f8;
+}
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    color: var(--school-ink);
+    background: #fff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.school-navbar {
+    background: #fff;
+    border-bottom: 1px solid #e8edf1;
+}
+
+.school-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--school-navy);
+}
+
+.school-brand:hover {
+    color: var(--school-blue);
+}
+
+.school-mark,
+.empty-state-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 2px solid var(--school-gold);
+    border-radius: 50%;
+    color: var(--school-navy);
+    font-size: .85rem;
+    font-weight: 800;
+}
+
+.school-brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.school-brand-name strong {
+    font-size: .88rem;
+}
+
+.school-brand-name span {
+    color: var(--school-muted);
+    font-size: .78rem;
+}
+
+.school-navbar .nav-link {
+    color: var(--school-ink);
+    font-weight: 600;
+}
+
+.btn-school {
+    border-color: var(--school-navy);
+    background: var(--school-navy);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-school:hover,
+.btn-school:focus {
+    border-color: var(--school-blue);
+    background: var(--school-blue);
+    color: #fff;
+}
+
+.btn-outline-school {
+    border-color: var(--school-navy);
+    color: var(--school-navy);
+    font-weight: 600;
+}
+
+.btn-outline-school:hover {
+    border-color: var(--school-navy);
+    background: var(--school-navy);
+    color: #fff;
+}
+
+.school-hero {
+    overflow: hidden;
+    padding: 5rem 0;
+    background: linear-gradient(120deg, #102d4b 0%, #174467 68%, #1c5571 100%);
+    color: #fff;
+}
+
+.eyebrow {
+    margin-bottom: .75rem;
+    color: var(--school-blue);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.school-hero .eyebrow {
+    color: #f2ce7e;
+}
+
+.eyebrow-dot {
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background: var(--school-gold);
+    vertical-align: 1px;
+}
+
+.school-hero h1 {
+    max-width: 700px;
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.6rem, 5vw, 4.25rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    line-height: 1.08;
+}
+
+.school-hero h1 span,
+.hero-panel h2 span {
+    color: #f0c968;
+}
+
+.hero-copy {
+    max-width: 570px;
+    margin-bottom: 2rem;
+    color: #d7e2eb;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.school-hero .btn-school {
+    border-color: var(--school-gold);
+    background: var(--school-gold);
+    color: var(--school-navy);
+}
+
+.school-hero .btn-school:hover {
+    border-color: #f0c968;
+    background: #f0c968;
+}
+
+.btn-outline-school-light {
+    border-color: rgba(255, 255, 255, .7);
+    color: #fff;
+}
+
+.btn-outline-school-light:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--school-navy);
+}
+
+.hero-note {
+    margin: 2rem 0 0;
+    color: #afc2d2;
+    font-size: .85rem;
+}
+
+.hero-panel {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: 0 24px 60px rgba(4, 20, 35, .2);
+}
+
+.hero-panel-mark {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    border: 2px solid var(--school-gold);
+    border-radius: 50%;
+    color: var(--school-gold);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.hero-panel-kicker {
+    margin: 2rem 0 .75rem;
+    color: #c4d2de;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.hero-panel h2 {
+    position: relative;
+    z-index: 1;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-panel-footer {
+    position: absolute;
+    right: 2rem;
+    bottom: 1.5rem;
+    left: 2rem;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .24);
+    color: #d7e2eb;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.hero-panel-footer span:last-child {
+    color: var(--school-gold);
+    font-size: 1.1rem;
+}
+
+.hero-panel-shape {
+    position: absolute;
+    right: -3rem;
+    bottom: 3rem;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(240, 201, 104, .28);
+    border-radius: 50%;
+}
+
+.hero-panel-shape::after {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 140px;
+    height: 140px;
+    border: 1px solid rgba(240, 201, 104, .2);
+    border-radius: 50%;
+    content: "";
+}
+
+.process-section {
+    padding: 4.5rem 0;
+    background: var(--school-background);
+}
+
+.section-heading {
+    margin-bottom: 2rem;
+}
+
+.section-heading h2,
+.section-title-row h2 {
+    margin-bottom: .55rem;
+    color: var(--school-navy);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+.section-heading > p:last-child,
+.section-description {
+    margin-bottom: 0;
+    color: var(--school-muted);
+}
+
+.process-card {
+    padding: 1.5rem;
+    border: 1px solid #e5eaf0;
+    border-radius: .9rem;
+    background: #fff;
+}
+
+.process-number {
+    display: inline-block;
+    margin-bottom: 1.3rem;
+    color: #b3872d;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.process-card h3 {
+    margin-bottom: .5rem;
+    color: var(--school-navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.process-card p {
+    margin-bottom: 0;
+    color: var(--school-muted);
+    line-height: 1.6;
+}
+
+.registrations-section {
+    padding: 5rem 0;
+    scroll-margin-top: 5rem;
+}
+
+.section-title-row {
+    margin-bottom: 2rem;
+}
+
+.registration-count {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .8rem 1rem;
+    border-radius: .75rem;
+    background: var(--school-background);
+    color: var(--school-muted);
+}
+
+.registration-count strong {
+    color: var(--school-navy);
+    font-size: 1.4rem;
 }
 
 .registration-card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    border: 1px solid #e8edf1;
+    border-radius: .9rem;
+    box-shadow: 0 8px 24px rgba(21, 47, 70, .06);
+    transition: transform .18s ease, box-shadow .18s ease;
 }
+
 .registration-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(21, 47, 70, .11);
 }
 
-.hover-glow {
-    transition: all 0.3s ease-in-out;
-}
-.hover-glow:hover {
-    box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
-    transform: scale(1.05);
+.registration-card .card-body {
+    padding: 1.5rem;
 }
 
-[data-bs-theme="dark"] {
-    background-color: #121212;
-    color: #f5f5f5;
+.card-eyebrow {
+    margin-bottom: .35rem;
+    color: var(--school-muted);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
 }
 
-[data-bs-theme="dark"] .card {
-    background-color: #1e1e1e;
-    border-color: #333;
+.registration-name {
+    margin: 0;
+    color: var(--school-navy);
+    font-size: 1.2rem;
+    font-weight: 700;
 }
 
-[data-bs-theme="dark"] .navbar {
-    background-color: #212121 !important;
+.status-pill {
+    padding: .35rem .65rem;
+    border-radius: 2rem;
+    background: #edf3f7;
+    color: var(--school-blue);
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.registration-details {
+    display: grid;
+    gap: .65rem;
+    padding: 1rem 0;
+    border-top: 1px solid #edf0f3;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.registration-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    color: var(--school-muted);
+    font-size: .9rem;
+}
+
+.registration-details strong {
+    color: var(--school-ink);
+    font-weight: 600;
+    text-align: right;
+}
+
+.registration-observation {
+    margin: 1rem 0 0;
+    color: var(--school-muted);
+    font-size: .88rem;
+}
+
+.registration-card .card-footer {
+    display: flex;
+    gap: .5rem;
+    padding: 1rem 1.5rem;
+    border-top: 0;
+    background: #fff;
+}
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    border: 1px dashed #cbd5df;
+    border-radius: 1rem;
+    background: var(--school-background);
+}
+
+.empty-state-mark {
+    margin: 0 auto 1rem;
+}
+
+.empty-state h3 {
+    color: var(--school-navy);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: var(--school-muted);
+}
+
+.form-page {
+    padding: 3.5rem 0 5rem;
+    background: var(--school-background);
+}
+
+.form-page-header {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+}
+
+.form-page-header h1 {
+    margin-bottom: .5rem;
+    color: var(--school-navy);
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+.form-page-header p:last-child {
+    color: var(--school-muted);
+}
+
+.form-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #e7ebef;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(21, 47, 70, .07);
+}
+
+.form-card .form-label {
+    color: var(--school-ink);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    min-height: 46px;
+    border-color: #d7dfe6;
+}
+
+.form-card textarea.form-control {
+    min-height: 100px;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+    border-color: #7799b2;
+    box-shadow: 0 0 0 .2rem rgba(29, 77, 112, .12);
+}
+
+@media (max-width: 767.98px) {
+    .school-hero {
+        padding: 3.5rem 0;
+    }
+
+    .hero-panel {
+        min-height: 350px;
+    }
+
+    .process-section,
+    .registrations-section {
+        padding: 3.5rem 0;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+    }
 }

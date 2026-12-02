@@ -1,30 +1,123 @@
 {% extends 'layout.html' %}
-{% block title %}Inicio - Matriculas{% endblock %}
+{% block title %}Matrículas | Colegio Bicentenario San Alberto Hurtado{% endblock %}
 {% block content %}
-<h2 class="mb-4 text-center">Listado de Matriculas</h2>
-
-{% if Matriculas %}
-<div class="row">
-    {% for matricula in Matriculas %}
-    <div class="col-md-4 mb-4">
-        <div class="card shadow-sm registration-card h-100">
-            <div class="card-body">
-                <p class="card-text mb-2"><strong>Estudiante:</strong> {{ matricula.get('nombre_estudiante', 'Sin nombre') }}</p>
-                <p class="card-text mb-2"><strong>Período:</strong> {{ matricula.get('periodo', matricula.get('id_periodo', 'Sin período')) }}</p>
-                <p class="card-text mb-2">📅 <strong>Fecha Matrícula:</strong> {{ matricula.get('fecha_matricula').strftime('%Y-%m-%d') if matricula.get('fecha_matricula') else 'Sin fecha' }}</p>
-                <p class="card-text mb-2"><strong>Estado:</strong> {{ matricula.get('estado', 'Sin estado') }}</p>
-                <p class="card-text mb-2"><strong>Monto Arancel:</strong> {{ matricula.get('monto_arancel')|pesos if matricula.get('monto_arancel') is not none else 'No especificado' }}</p>
-                <p class="card-text"><strong>Observación:</strong> {{ matricula.get('observacion') if matricula.get('observacion') else 'Sin observación' }}</p>
+<section class="school-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Portal de matrícula escolar</p>
+                <h1>Un nuevo año para <span>aprender y crecer.</span></h1>
+                <p class="hero-copy">
+                    Bienvenidas las familias al Colegio Bicentenario San Alberto Hurtado.
+                    Gestiona la información de matrícula de forma simple y cercana.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('add_registration') }}" class="btn btn-school btn-lg">Iniciar matrícula</a>
+                    <a href="#matriculas" class="btn btn-outline-school-light btn-lg">Ver matrículas</a>
+                </div>
+                <p class="hero-note">Colegio Bicentenario San Alberto Hurtado</p>
             </div>
-            <div class="card-footer bg-transparent text-center">
-                <a href="{{ url_for('update_registration', id=matricula['_id']) }}" class="btn btn-outline-primary btn-sm hover-glow">✏️ Editar</a>
-                <a href="{{ url_for('delete_registration', id=matricula['_id']) }}" class="btn btn-outline-danger btn-sm hover-glow">🗑️ Borrar</a>
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="hero-panel-mark">SAH</div>
+                    <p class="hero-panel-kicker">COMUNIDAD EDUCATIVA</p>
+                    <h2>Aprender.<br>Convivir.<br><span>Proyectarse.</span></h2>
+                    <div class="hero-panel-footer">
+                        <span>PORTAL ESCOLAR</span>
+                        <span aria-hidden="true">→</span>
+                    </div>
+                    <div class="hero-panel-shape" aria-hidden="true"></div>
+                </div>
             </div>
         </div>
     </div>
-    {% endfor %}
-</div>
-{% else %}
-<div class="alert alert-warning text-center">No hay matriculas registradas.</div>
-{% endif %}
+</section>
+
+<section class="process-section">
+    <div class="container">
+        <div class="section-heading text-center">
+            <p class="eyebrow">UN PROCESO SENCILLO</p>
+            <h2>La matrícula, paso a paso</h2>
+            <p>Registra y consulta la información desde un solo lugar.</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="process-card h-100">
+                    <span class="process-number">01</span>
+                    <h3>Ingresa los datos</h3>
+                    <p>Completa el nombre del estudiante y los antecedentes de matrícula.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="process-card h-100">
+                    <span class="process-number">02</span>
+                    <h3>Selecciona el período</h3>
+                    <p>Indica el año escolar y el estado correspondiente.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="process-card h-100">
+                    <span class="process-number">03</span>
+                    <h3>Consulta la matrícula</h3>
+                    <p>Revisa, edita o elimina los registros cuando lo necesites.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="registrations-section" id="matriculas">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 section-title-row">
+            <div>
+                <p class="eyebrow">GESTIÓN ESCOLAR</p>
+                <h2>Matrículas registradas</h2>
+                <p class="section-description">Información de estudiantes y períodos escolares.</p>
+            </div>
+            <div class="registration-count">
+                <strong>{{ Matriculas|length }}</strong>
+                <span>registros</span>
+            </div>
+        </div>
+
+        {% if Matriculas %}
+        <div class="row g-4">
+            {% for matricula in Matriculas %}
+            <div class="col-md-6 col-xl-4">
+                <article class="card registration-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                            <div>
+                                <p class="card-eyebrow">ESTUDIANTE</p>
+                                <h3 class="registration-name">{{ matricula.get('nombre_estudiante', 'Sin nombre') }}</h3>
+                            </div>
+                            <span class="status-pill">{{ matricula.get('estado', 'Sin estado') }}</span>
+                        </div>
+                        <div class="registration-details">
+                            <p><span>Período</span><strong>{{ matricula.get('periodo', matricula.get('id_periodo', 'Sin período')) }}</strong></p>
+                            <p><span>Fecha de matrícula</span><strong>{{ matricula.get('fecha_matricula').strftime('%d-%m-%Y') if matricula.get('fecha_matricula') else 'Sin fecha' }}</strong></p>
+                            <p><span>Monto arancel</span><strong>{{ matricula.get('monto_arancel')|pesos if matricula.get('monto_arancel') is not none else 'No especificado' }}</strong></p>
+                        </div>
+                        {% if matricula.get('observacion') %}
+                        <p class="registration-observation">{{ matricula.get('observacion') }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('update_registration', id=matricula['_id']) }}" class="btn btn-sm btn-outline-school">Editar</a>
+                        <a href="{{ url_for('delete_registration', id=matricula['_id']) }}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state text-center">
+            <div class="empty-state-mark">SAH</div>
+            <h3>Aún no hay matrículas registradas</h3>
+            <p>Cuando registres una matrícula, aparecerá aquí.</p>
+            <a href="{{ url_for('add_registration') }}" class="btn btn-school">Registrar primera matrícula</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}
