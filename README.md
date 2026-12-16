@@ -49,7 +49,7 @@ python -m pip install Flask pymongo
 
 La aplicación usa la base de datos `Colegio` y la colección `Matriculas`; MongoDB puede crear la colección al guardar el primer registro.
 
-> **Credenciales:** no publiques una URI con usuario y contraseña. La URI que estaba configurada en este proyecto quedó expuesta; rota esa contraseña en Atlas antes de usarla y no subas credenciales nuevas a Git.
+
 
 ## Ejecutar localmente
 
